@@ -23,7 +23,7 @@
   "license": "AGPL-3.0-or-later",
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.72.1",
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.0",
