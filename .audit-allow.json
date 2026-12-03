@@ -1,4 +1,9 @@
 {
+  "https://github.com/advisories/GHSA-ghv9-86vm-4v8m": {
+    "package": "cross-spawn",
+    "reason": "Patched in 7.1.0 (published 2026-11-28) but blocked by min-release-age=7 until ~2026-12-06; add overrides pin once installable. Dev-only transitive dep of eslint; Windows-only command injection, CI runs Linux.",
+    "expires": "2026-12-08"
+  },
   "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm": {
     "package": "braces",
     "reason": "No patched release (all <=3.0.3 affected). Dev-only transitive dep of markdownlint-cli2 globbing; exploitation needs attacker-controlled glob patterns committed to the repo.",
