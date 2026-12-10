@@ -1,5 +1,19 @@
 #!/bin/bash
 # Pre-push hook — full quality gate before pushing, mirrors CI.
+
+# GUI git clients don't inherit the login-shell PATH — make sure
+# Homebrew (and nvm-style) npm/node locations are reachable.
+for dir in /opt/homebrew/bin /usr/local/bin "$HOME/.volta/bin"; do
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) [ -d "$dir" ] && PATH="$dir:$PATH" ;;
+    esac
+done
+if [ -d "$HOME/.nvm/versions/node" ]; then
+    NVM_BIN=$(ls -d "$HOME/.nvm/versions/node"/*/bin 2>/dev/null | sort -V | tail -1)
+    [ -n "$NVM_BIN" ] && PATH="$NVM_BIN:$PATH"
+fi
+export PATH
 # npm run release = lint + test + build + semgrep local-rules scan;
 # audit adds the dev-tooling dependency gate; the final diff check
 # enforces the committed main.js bundle staying in sync with src/.

@@ -1,6 +1,20 @@
 #!/bin/bash
 # Pre-commit hook — fast lint on staged files only
 
+# GUI git clients don't inherit the login-shell PATH — make sure
+# Homebrew (and nvm-style) npm/node locations are reachable.
+for dir in /opt/homebrew/bin /usr/local/bin "$HOME/.volta/bin"; do
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) [ -d "$dir" ] && PATH="$dir:$PATH" ;;
+    esac
+done
+if [ -d "$HOME/.nvm/versions/node" ]; then
+    NVM_BIN=$(ls -d "$HOME/.nvm/versions/node"/*/bin 2>/dev/null | sort -V | tail -1)
+    [ -n "$NVM_BIN" ] && PATH="$NVM_BIN:$PATH"
+fi
+export PATH
+
 STAGED_MD=$(git diff --cached --name-only --diff-filter=AM -- '*.md')
 STAGED_TS=$(git diff --cached --name-only --diff-filter=AM -- '*.ts')
 

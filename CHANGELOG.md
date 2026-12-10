@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Git hooks (`bin/hooks/`) now prepend Homebrew/nvm node locations to
+  `PATH`, so `npm`-based checks work when pushing from GUI git clients
+  that don't inherit the login-shell environment.
+- Dropped the expired `.audit-allow.json` entry for `cross-spawn`
+  (GHSA-ghv9-86vm-4v8m) — superseded by the cross-spawn 7.1.2 bump.
+
 ### Changed
 
 - Dev-tooling bumps: `eslint` 10.14.0 → 10.16.0, `@typescript-eslint/*`
