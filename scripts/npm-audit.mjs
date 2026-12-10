@@ -4,7 +4,8 @@
 // and accepted as risk. Passthrough vulnerabilities ("depends on
 // vulnerable versions of X") are covered when every advisory at the end
 // of their `via` chain is allowlisted and unexpired. Exit 1 fails the
-// gate on anything else at or above the severity level (default high).
+// gate on anything else at or above the severity level (default high),
+// or on an expired allowlist entry whose advisory is still reported.
 //
 //   node scripts/npm-audit.mjs [low|moderate|high|critical]
 import { spawnSync } from "node:child_process";
@@ -77,10 +78,22 @@ for (const [name, v] of Object.entries(vulns)) {
   }
 }
 
+// Expired allowlist entries only fail the gate when the advisory is
+// still reported by npm audit — an expired entry whose advisory is gone
+// is stale (removable), not a risk.
+const reportedUrls = new Set(
+  Object.values(vulns).flatMap((v) =>
+    v.via.filter((x) => typeof x === "object").map((x) => x.url)
+  )
+);
 for (const [url, meta] of allowed) {
   if (meta.expired) {
-    console.error(`allowlist entry EXPIRED (${meta.expires}): ${url}`);
-    failures.push(`expired allowlist entry ${url}`);
+    if (reportedUrls.has(url)) {
+      console.error(`allowlist entry EXPIRED but still needed (${meta.expires}): ${url}`);
+      failures.push(`expired allowlist entry ${url}`);
+    } else {
+      console.warn(`allowlist entry expired, advisory no longer reported — remove it (${meta.expires}): ${url}`);
+    }
   }
 }
 
